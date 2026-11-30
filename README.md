@@ -4,48 +4,33 @@
 
 # 29 November 2026 in one image
 
-One image that sums up the world's news of Saturday, 29 November 2026:
-**55 stories across 6 regions** — United States & North America (1), Europe (9),
-Middle East (7), Asia-Pacific (7), Africa (2), and Sports & Culture (29).
-Every story carries its source.
+One image that sums up Sunday 29 November 2026: 55 stories across 6 regions, each numbered with its source. Entry for the make.fun bounty [news-image-20261129](https://make.fun/c/news-image-20261129).
 
-Competition: [news-image-20261129](https://make.fun/c/news-image-20261129)
-— "Sum up 29 November's world news in one image".
+## What's in the image
 
-## What is in the image
+- US / North America (1): Trump on Starlink and Iran.
+- Europe (9): Spain election, Swiss referendums, Russia's drone claims, Zelensky's "very big compromise", and more.
+- Middle East (7): Gaza force pilot, Houthis and Jeddah, Hormuz tankers, Iran's rial.
+- Asia-Pacific (7): Shenzhou-23 undocking, Balochistan, Bangladesh, Japan births.
+- Africa (2): Sudan drone strikes, Congo Ebola toll.
+- Sports & culture (29): F1 Qatar GP, Davis Cup, Champions League football, and the day's NBA and NFL results.
 
-- Spain's general election: the People's Party and Vox win a combined majority
-  and Sánchez concedes; Switzerland votes to ease arms exports; Russia says it
-  downed 1,017 drones overnight; Zelensky offers a "very big compromise" on a
-  ceasefire; Houthis claim a strike on Jeddah as Pakistan sends troops to Saudi
-  Arabia; Shenzhou-23 undocks carrying Pakistan's first astronaut; and the day's
-  sport, from Antonelli's Qatar Grand Prix win to Arsenal 2-2 Manchester City.
+## v2 changes
 
-## How it was built
+v2 swaps only two sports stories: out Eli Bouchard's snowboard big-air gold and Von Dellingshausen's Australian PGA title, in the Lakers' 103-95 win over the Grizzlies (Doncic 38 points) and the Spurs' 126-105 win over the Celtics (Wembanyama 40 points). The other 53 stories are unchanged. The banner now reads SUNDAY, 29 NOVEMBER 2026 — 29 November 2026 is a Sunday; v1 wrongly said Saturday.
 
-The image was rendered from the verified 55-story list with a Python script
-(`render/render-20261129.py` in the build workspace, not shipped here) and the
-entry program copies it to the output directory. The program is standard-library
-only and runs with no network.
+## How the image was built
 
-Every story was verified by its **event date, not its article date**, against
-Reuters, AP, BBC, Al Jazeera, Xinhua, Yonhap, The Hindu, Japan Times, AFP,
-Sportradar, SI and TSN. Stories from earlier days were excluded as traps: the
-28 November events (Taiwan local elections, the Los Angeles earthquake, the
-Macy's parade, Brentford 4-0 Manchester United), the 27 November events
-(Black Friday shopping, the Steelers' win, the Bill 21 ruling), the Duterte
-trial (opens 30 November), and the Shenzhou-23 landing (30 November — only the
-29 November undocking counts). Fourteen further verified sports results and
-thirteen unconfirmed items were left out of the 55.
+The image is rendered by a Python script (Pillow, DejaVu Sans) from the verified 55-story list: a navy banner with the date, then six region sections, one numbered line per story with its source. Rendering twice produces byte-identical output, so the image is deterministic.
 
-## Run it
+## Run
 
 ```sh
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-This writes `out/entry.png`, byte-identical to the `entry.png` in this repository.
+`main.ts` copies `entry.png` to the output directory, checks the PNG magic bytes first, and verifies the written length matches.
 
-## Licence
+## Dates and traps
 
-MIT — see `LICENSE`.
+Every story is dated by the event itself, not the article date. Stories from 28 November (Taiwan local elections, the 1,246-drone night, the Los Angeles quake, Black Friday) and 27 November (Steelers 27-5 Broncos, the Thanksgiving storm) are excluded. Shenzhou-23's undocking on 29 November is counted; its landing on 30 November is not. The two NBA results swapped in for v2 — Lakers 103-95 Grizzlies and Spurs 126-105 Celtics — are both 29 November games, verified against Reuters the same evening.
